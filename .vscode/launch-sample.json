@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python デバッガー: main.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "main.py",
+            "console": "integratedTerminal",
+            "env" : {
+                "CLIENT_ID":"your-clientId",
+                "TENANT_ID":"your-tenantID"
+            }
+        }
+    ]
+}
