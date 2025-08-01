@@ -27,10 +27,17 @@ if accounts:
 
 if not result:
     # So no suitable token exists in cache. Let's get a new one from AAD.
-    result = app.acquire_token_interactive(scopes=["User.Read"])
+    result = app.acquire_token_interactive(scopes=["openid profile email User.Read"])
+    accounts = app.get_accounts()
+    print("Available accounts:")
+    for a in accounts:
+        print(a["username"])
 
 if "access_token" in result:
-    print(result["access_token"])  # Yay!
+    print(f"Access Token: {result['access_token']}")  # Yay!
+if "id_token" in result:
+    print(f"ID Token: {result['id_token']}")  # Yay!
+    print(f"ID Token Claim: {result['id_token_claims']}")
 else:
     print(result.get("error"))
     print(result.get("error_description"))
